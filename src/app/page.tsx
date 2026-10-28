@@ -1,6 +1,7 @@
 import { prisma } from "@/lib/db/prisma";
 import CldImageWrapped from "../components/Wrappers/CldImageWrapper";
 import Link from "next/link";
+import ToobLogo from "../components/ToobLogo";
 
 export default async function Home() {
   const [latestRender] = await prisma.render.findMany({
@@ -135,7 +136,7 @@ export default async function Home() {
       </div>
       <div className="relative mt-2 hidden w-full flex-col rounded-lg bg-brand-900 px-8 ring-4 ring-brand-700 ring-offset-[3px] ring-offset-accent-500 transition-all sm:flex sm:w-3/5 ">
         <div className="absolute right-0 h-full rounded-r-md border-l-[3px] border-accent-500 bg-accent-950 transition-all ">
-          <p className="select-none pt-[3.1rem] text-2xl font-semibold tracking-widest text-accent-500 transition-all [writing-mode:vertical-lr] active:text-rose-700">
+          <p className="select-none pt-[3.1rem] min-[744px]:pt-[6.7rem] text-2xl font-semibold tracking-widest text-accent-500 transition-all [writing-mode:vertical-lr] active:text-rose-700">
             FREE STUFF
           </p>
         </div>
@@ -149,7 +150,7 @@ export default async function Home() {
             </h1>
           </Link>
         </div>
-        <div className="mx-auto flex w-full flex-col pb-2 pl-8 pr-16 pt-2 transition-all sm:w-1/2 sm:px-0">
+        <div className="mx-auto flex w-full flex-col pb-2 min-[744px]:pb-0 pl-8 pr-16 pt-2 transition-all sm:w-1/2 sm:px-0">
           <Link
             className=" btn-block btn mx-auto mb-4 h-24 justify-center rounded-lg border-2 border-brand-600 bg-brand-700 text-lg font-medium text-brand-300 transition-all hover:border-2 hover:border-cyan-600 hover:bg-cyan-950 hover:text-cyan-500"
             href={"/tools"}
@@ -158,6 +159,18 @@ export default async function Home() {
               Tools
             </h1>
           </Link>
+        </div>
+        {/* Toob Studio: iPad-size screens and up only (iPad mini is 744px wide), like the nav tab */}
+        <div className="mx-auto hidden w-full flex-col pb-2 pl-8 pr-16 pt-2 transition-all min-[744px]:flex sm:w-1/2 sm:px-0">
+          {/* a static app in /public/toob-studio, so a plain link (not next/link) */}
+          <a
+            className="group btn-block btn mx-auto mb-4 h-24 justify-center rounded-lg border-2 border-brand-600 bg-brand-700 text-lg font-medium text-brand-300 transition-all hover:border-2 hover:border-tertiary-600 hover:bg-tertiary-950"
+            href="/toob-studio"
+            title="Toob Studio"
+            aria-label="Toob Studio"
+          >
+            <ToobLogo full className="text-[1.3rem] md:text-[1.85rem]" />
+          </a>
         </div>
       </div>
       <div className="relative  mt-6 flex w-full flex-col rounded-lg bg-brand-900 px-8 ring-4 ring-brand-700 ring-offset-[3px] ring-offset-accent-500 transition-all sm:hidden sm:w-3/5 ">

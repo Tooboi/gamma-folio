@@ -85,3 +85,30 @@ body::-webkit-scrollbar {
   filter: progid:DXImageTransform.Microsoft.gradient(startColorstr="#000000",endColorstr="#0c0a09",GradientType=1);
   border-radius: 0.375rem;
 }
+
+/* Toob Studio logo (src/components/ToobLogo.tsx): letters drawn as tubes with a black outline; on
+   hover two echo outlines (amber, then teal, each with a black edge) bloom out around them like the
+   echo lines in Toob Studio, with colour flowing through them. At rest the rings are 0 wide. */
+.toob-logo {
+  display: block;
+  overflow: visible;
+}
+.toob-logo path {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: stroke-width 0.45s cubic-bezier(0.3, 1.5, 0.55, 1);
+}
+.toob-logo .t-body { stroke: #d6d3d1; stroke-width: 7; }
+.toob-logo .t-ol { stroke: #0c0a09; stroke-width: 12; }
+.toob-logo .t-e1 { stroke: url(#toob-flow-a); stroke-width: 0; }
+.toob-logo .t-k1 { stroke: #0c0a09; stroke-width: 0; }
+.toob-logo .t-e2 { stroke: url(#toob-flow-b); stroke-width: 0; }
+.toob-logo .t-k2 { stroke: #0c0a09; stroke-width: 0; }
+.group:hover .toob-logo .t-e1, .group:focus-visible .toob-logo .t-e1 { stroke-width: 19; transition-delay: 0s; }
+.group:hover .toob-logo .t-k1, .group:focus-visible .toob-logo .t-k1 { stroke-width: 24; transition-delay: 0.06s; }
+.group:hover .toob-logo .t-e2, .group:focus-visible .toob-logo .t-e2 { stroke-width: 31; transition-delay: 0.12s; }
+.group:hover .toob-logo .t-k2, .group:focus-visible .toob-logo .t-k2 { stroke-width: 36; transition-delay: 0.18s; }
+@media (prefers-reduced-motion: reduce) {
+  .toob-logo path { transition: none; }
+}

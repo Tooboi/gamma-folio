@@ -10,6 +10,10 @@ const nextConfig = {
       { hostname: "res.cloudinary.com" },
     ],
   },
+  // Toob Studio lives as a static app in /public/toob-studio
+  async rewrites() {
+    return [{ source: "/toob-studio", destination: "/toob-studio/index.html" }];
+  },
   // experimental: {
   //   serverActions: true,
   // },
