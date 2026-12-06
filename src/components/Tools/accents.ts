@@ -9,7 +9,8 @@ export type Accent =
   | "violet"
   | "purple"
   | "fuchsia"
-  | "rose";
+  | "rose"
+  | "amber";
 
 export const ACCENTS: Record<
   Accent,
@@ -145,5 +146,17 @@ export const ACCENTS: Record<
     cardTitle: "text-rose-300 group-hover:text-rose-200",
     cardBlurb: "text-rose-500",
     placeholder: "placeholder:text-rose-400",
+  },
+  amber: {
+    input: "border-amber-700 bg-amber-950/20 focus:border-amber-500",
+    text: "text-amber-400",
+    chip: "border-amber-800 text-amber-500 hover:border-amber-500",
+    chipActive: "border-amber-500 bg-amber-900/60 text-amber-200",
+    bar: "bg-amber-500",
+    card: "border-amber-800 bg-amber-950 hover:bg-amber-900",
+    cardIcon: "stroke-amber-500",
+    cardTitle: "text-amber-300 group-hover:text-amber-200",
+    cardBlurb: "text-amber-500",
+    placeholder: "placeholder:text-amber-400",
   },
 };

@@ -7,9 +7,14 @@ export type ToolInfo = {
   blurb: string;
   accent: Accent;
   icon: ReactNode; // inner SVG paths, 24×24 viewBox
+  /** a standalone app in /public (opened with a plain link instead of /tools/<slug>) */
+  href?: string;
+  /** only show the card on iPad-size screens and up (iPad mini is 744px wide) */
+  ipadUp?: boolean;
 };
 
-/** Add a tool here and create src/app/tools/<slug>/page.tsx — the index updates itself. */
+/** Add a tool here and create src/app/tools/<slug>/page.tsx — the index updates itself.
+ *  For a standalone app, put it in /public/<slug>/index.html, add a rewrite in next.config.js and set href. */
 export const TOOLS: ToolInfo[] = [
   {
     slug: "remaining",
@@ -137,6 +142,32 @@ export const TOOLS: ToolInfo[] = [
         <path d="m6.2 5.3 3.1 3.9" />
         <path d="m12.4 3.4 3.1 4" />
         <path d="M3 11h18v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z" />
+      </>
+    ),
+  },
+  {
+    slug: "toob-studio",
+    title: "Toob Studio",
+    blurb: "Draw outlined tube art: knots, echo lines & weaves",
+    accent: "rose",
+    href: "/toob-studio",
+    ipadUp: true,
+    icon: (
+      <>
+        <path d="M2 17h5c3.5 0 6-2.5 6-6a3 3 0 1 0-6 0c0 3.5 2.5 6 6 6h9" />
+      </>
+    ),
+  },
+  {
+    slug: "whisker-walk",
+    title: "Whisker Walk",
+    blurb: "Spot & map the neighborhood cats",
+    accent: "amber",
+    href: "/whisker-walk",
+    icon: (
+      <>
+        <path d="M4 3l4 5.2a8 8 0 0 1 8 0L20 3v10a8 8 0 0 1-16 0z" />
+        <path d="M9 13h.01M15 13h.01" />
       </>
     ),
   },
