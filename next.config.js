@@ -10,6 +10,13 @@ const nextConfig = {
       { hostname: "res.cloudinary.com" },
     ],
   },
+  // standalone apps that live as static files in /public (Toob Studio, Whisker Walk)
+  async rewrites() {
+    return [
+      { source: "/toob-studio", destination: "/toob-studio/index.html" },
+      { source: "/whisker-walk", destination: "/whisker-walk/index.html" },
+    ];
+  },
   // experimental: {
   //   serverActions: true,
   // },
